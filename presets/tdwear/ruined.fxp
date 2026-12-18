@@ -1,0 +1,16 @@
+-- fx preset: tdwear
+"fx_tdwear_mix": 1
+"fx_tdwear_chew": 1
+"fx_tdwear_chew_depth": 0.6
+"fx_tdwear_chew_freq": 0.5
+"fx_tdwear_chew_var": 0.8
+"fx_tdwear_loss": 1
+"fx_tdwear_loss_gap": 0.8
+"fx_tdwear_loss_thick": 0.8
+"fx_tdwear_loss_space": 0.5
+"fx_tdwear_loss_speed": 1
+"fx_tdwear_degrade": 1
+"fx_tdwear_deg_depth": 0.6
+"fx_tdwear_deg_amount": 0.8
+"fx_tdwear_deg_var": 0.4
+"fx_tdwear_deg_env": 0.5

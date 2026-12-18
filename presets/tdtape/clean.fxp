@@ -1,0 +1,11 @@
+-- fx preset: tdtape
+"fx_tdtape_mix": 1
+"fx_tdtape_bias": 0.9
+"fx_tdtape_saturation": 0.5
+"fx_tdtape_drive": 0.5
+"fx_tdtape_dist": 0
+"fx_tdtape_dist_drive": 0.05
+"fx_tdtape_dist_bias": 0.2
+"fx_tdtape_dist_low": 0.1
+"fx_tdtape_dist_high": 0.1
+"fx_tdtape_dist_shelf": 600

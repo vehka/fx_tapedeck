@@ -1,0 +1,8 @@
+-- fx preset: tdverb
+"fx_tdverb_mix": 1
+"fx_tdverb_predelay": 150
+"fx_tdverb_decay": 95
+"fx_tdverb_wander": 3
+"fx_tdverb_damping": 3000
+"fx_tdverb_lowcut": 200
+"fx_tdverb_highcut": 10000

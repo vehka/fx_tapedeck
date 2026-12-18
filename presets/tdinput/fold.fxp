@@ -1,0 +1,21 @@
+-- fx preset: tdinput
+"fx_tdinput_mix": 1
+"fx_tdinput_gain": 0
+"fx_tdinput_hpf": 20
+"fx_tdinput_hpf_rq": 0.71
+"fx_tdinput_lpf": 20000
+"fx_tdinput_lpf_rq": 0.71
+"fx_tdinput_tascam": 0
+"fx_tdinput_comp": 0
+"fx_tdinput_comp_drive": 0
+"fx_tdinput_thresh": -6
+"fx_tdinput_slope_below": 0
+"fx_tdinput_slope_above": -12
+"fx_tdinput_attack": 0.002
+"fx_tdinput_release": 0.01
+"fx_tdinput_sinoid": 0.4
+"fx_tdinput_sinoid_drive": 0.6
+"fx_tdinput_compress": 0
+"fx_tdinput_compress_drive": 1
+"fx_tdinput_expand": 0
+"fx_tdinput_expand_drive": 1

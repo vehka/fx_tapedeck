@@ -1,0 +1,11 @@
+-- fx preset: tdtapehq
+"fx_tdtapehq_mix": 1
+"fx_tdtapehq_bias": 0.9
+"fx_tdtapehq_saturation": 0.5
+"fx_tdtapehq_drive": 0.5
+"fx_tdtapehq_dist": 0
+"fx_tdtapehq_dist_drive": 0.05
+"fx_tdtapehq_dist_bias": 0.2
+"fx_tdtapehq_dist_low": 0.1
+"fx_tdtapehq_dist_high": 0.1
+"fx_tdtapehq_dist_shelf": 600

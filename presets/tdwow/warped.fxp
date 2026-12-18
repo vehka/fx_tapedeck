@@ -1,0 +1,7 @@
+-- fx preset: tdwow
+"fx_tdwow_mix": 1
+"fx_tdwow_wow": 0.4
+"fx_tdwow_rpm": 20
+"fx_tdwow_flutter": 0.1
+"fx_tdwow_flutter_freq": 6
+"fx_tdwow_flutter_var": 2
