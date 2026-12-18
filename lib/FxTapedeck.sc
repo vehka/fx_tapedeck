@@ -101,13 +101,13 @@ FxTapedeck {
 		// tapedeck's 100 % is 0.2.
 		//
 		// Oversampling is fixed when the synth starts, so it is two units.
-		// tapedeck ran AnalogTape at 2 and the distortion at 1 on every
-		// Raspberry Pi; on a Pi 4 that alone is about 40 % of scsynth, which
-		// a script's engine also needs. tdtape uses 1 and 0 (about 25 %);
-		// tdtapehq keeps tapedeck's settings.
+		// tapedeck ran AnalogTape at 2 and the distortion at 1. tdtape uses 0
+		// and 0: with aurotate on a Pi 3B+, AnalogTape at 1 gave 8-10 xruns
+		// per 30 s and at 0 about one per 90 s. tdtapehq keeps tapedeck's
+		// settings.
 		tape = this.need([\AnalogTape, \AnalogVintageDistortion]);
 		if(tape.notNil) {
-			[[\tdtape, "td tape", 1, 0], [\tdtapehq, "td tape hq", 2, 1]].do { |v|
+			[[\tdtape, "td tape", 0, 0], [\tdtapehq, "td tape hq", 2, 1]].do { |v|
 				var tapeOs = v[2], distOs = v[3];
 				this.add(fxUnit, v[0], { |in, bias = 0.9, saturation = 0.8, drive = 0.9,
 					dist = 0, dist_drive = 0.05, dist_bias = 0.2, dist_low = 0.1, dist_high = 0.1,

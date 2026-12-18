@@ -44,19 +44,28 @@ local PRESETS = {
 PRESETS.tdtapehq = PRESETS.tdtape
 
 -- scenes: the rack in signal order, the send settings, and the changes.
--- tdwear is left out of the default scene for CPU: on a Pi 4 shield with a
--- script engine running, tdtape costs about 28 % of scsynth and tdwear 12 %.
+-- tdwear is left out of the default scene for CPU: on a Pi 3B+ shield with a
+-- script engine running, tdtape costs about 17 % of scsynth and tdwear 12 %.
+-- The preamp starts at -6 dB for headroom: the tascam EQ adds up to about
+-- 4 dB in the lows ahead of the tape, and the norns engine fader comes after
+-- the rack, so it can't take drive out of the tape.
 local INSERTS = {
-  { "tdinput", { tascam = 1, hpf = 30, lpf = 16000 } },
+  { "tdinput", { tascam = 1, hpf = 30, lpf = 16000, gain = -6 } },
   { "tdtape", {} },
   { "tdwow", {} },
 }
+-- td out last catches peaks with its tanh. Its bass-to-mono is set to the
+-- bottom of its range so it leaves the bass alone.
+local WITH_OUT = {}
+for i, e in ipairs(INSERTS) do WITH_OUT[i] = e end
+WITH_OUT[4] = { "tdout", { mono_freq = 20 } }
+-- worn has no slot left for td out, so it relies on the preamp
 local WORN = {}
 for i, e in ipairs(INSERTS) do WORN[i] = e end
 WORN[4] = { "tdwear", PRESETS.tdwear.fresh }
 
 local TAPEDECK = {
-  insert = INSERTS,
+  insert = WITH_OUT,
   a = { { "tdverb", PRESETS.tdverb.room } },
   params = {
     -- the reverb hears the tape, wow and all: tapped and returned after the
@@ -70,7 +79,7 @@ local TAPEDECK = {
 local SCENES = {
   ["tapedeck"] = TAPEDECK,
   -- the same, with the audio inputs brought into the rack
-  ["tapedeck live"] = { insert = INSERTS, a = TAPEDECK.a,
+  ["tapedeck live"] = { insert = WITH_OUT, a = TAPEDECK.a,
     params = { fx_input_level = 1, fx_input_mode = 1 } },
   -- with the tape wear as the fourth insert
   ["tapedeck worn"] = { insert = WORN, a = TAPEDECK.a, params = {} },

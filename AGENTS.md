@@ -5,9 +5,9 @@ behaviour belongs in README.md.
 
 ## Where things stand (2026-11-21)
 
-First version. Lua test (25 checks) and SC test pass locally. On a Pi 4
-shield (10.0.0.138, norns 3.0.2-autotest, armv7l, fx v2 a few commits behind
-fx main) with aurotate:
+First version. Lua test passes (25 checks). The SC test needs PortedPlugins
+classes on the host. On a Pi 3B+ shield (10.0.0.138, update 260616, armv7l,
+fx v2 a few commits behind fx main) with aurotate:
 
 - sclang compiles with PortedPlugins partly missing; the units that need it
   are skipped and pruned on the Lua side.
@@ -17,20 +17,26 @@ fx main) with aurotate:
   restart. K3 "restart" on its final screen did not restart the first time
   (see Next); the user restarted by hand.
 - The `tapedeck` scene puts the units in order, node tree checked.
-- CPU (scsynth avg, tone into the engine group): empty rack 22 %, tapedeck
-  scene 62 % with ~5 xruns/min, worn scene 74 % with ~19 xruns/min. Per unit
-  in README. Not listened to: presets are untuned.
+- xruns fixed for the `tapedeck` scene by running `tdtape` without
+  oversampling. JACK CPU with aurotate playing, 30 s windows: oversampling 1
+  averaged 66 % with 7-10 xruns per window; oversampling 0 averaged 58 % with
+  0 xruns in six windows. Removing tdinput's shapers saved 2 points and did
+  not stop the xruns. Moving scsynth's audio thread off core 0 did not either.
+- The shield sits at the 60 °C soft limit under this load, so the ARM runs at
+  1.2 GHz rather than 1.4. All figures above are at 1.2 GHz.
+- User listened: works, worn included, once the system reverb is off. The
+  rack output clipped at times; the scenes now start `td input` preamp at
+  -6 dB and end tapedeck and live with `td out` (mono_freq 20). Not yet
+  deployed or heard on the shield, which was offline on 2026-11-28.
+- Presets are still untuned.
 
 ## Next
 
-- Listen. Tune the factory presets and scene values by ear.
-- xruns at 62 %: find out whether they come from AnalogTape's own spikes
-  (peak vs avg) or the total. Options: tape oversampling 0 (+11 % instead of
-  +19 %), dropping tdinput's EQ when tascam is off (it always runs).
+- Listen. Check that `tdtape` without oversampling doesn't alias audibly,
+  then tune the factory presets and scene values by ear.
+- Shield cooling: better cooling would restore 1.4 GHz and add headroom.
 - norns-deps: the K3 restart on the done screen did nothing once; check
   whether `jack_files_missing()` sent it to the reboot state.
-- norns-deps: `check_ugens` with a bare name looks for `<name>.so`; most
-  cmake-built plugins are `<name>_scsynth.so`. Worth matching both there.
 - aurotate: `lib/annot.lua:68` errors in cleanup when init was cut short
   (`Tape` nil); seen when a script load raced sclang's start.
 - 64-bit userland: no PortedPlugins download (armv7l only).
@@ -50,6 +56,12 @@ fx main) with aurotate:
   in `journalctl -u norns-main`); loading earlier gets the script cleared.
 - `test/run.lua` uses fx's own harness stubs, copied; it needs fx at `../fx`
   or as the second argument.
+- Restarting norns-main and norns-sclang with JACK left running can hang
+  jackd (`timeout 5 jack_lsp` returns 124). Restart norns-jack with them.
+- SSH traffic to the shield adds xruns under load (it is on wifi). Run
+  measurements unattended on the device and fetch the results afterwards.
+- Never `dofile('/dev/stdin')` over the REPL: it blocks matron's main thread
+  until the services are restarted.
 
 ## On the device
 

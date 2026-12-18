@@ -3,7 +3,7 @@
 "fx_pos_tdinput": 1
 "fx_tdinput_bypass": 0
 "fx_tdinput_mix": 1
-"fx_tdinput_gain": 0
+"fx_tdinput_gain": -6
 "fx_tdinput_hpf": 30
 "fx_tdinput_hpf_rq": 0.71
 "fx_tdinput_lpf": 16000

@@ -27,17 +27,17 @@ machine instead.
 
 ## Effects
 
-| effect | what | CPU on a Pi 4* |
+| effect | what | CPU on a Pi 3B+* |
 |---|---|---|
 | td input | preamp gain, hpf/lpf, tascam-esque EQ, compressor, sinoid / mu-law / expand shapers | ~6 % |
-| td tape | AnalogTape (oversampling 1), then AnalogVintageDistortion (0) | ~25 % |
+| td tape | AnalogTape, then AnalogVintageDistortion, neither oversampled | ~17 % |
 | td tape hq | the same at tapedeck's oversampling (2 and 1) | ~42 % |
 | td wow | wow and flutter, a few ms of latency | ~2 % |
 | td wear | AnalogChew → AnalogLoss → AnalogDegrade, each with its own wet | ~12 % |
 | td out | bass to mono below a frequency, tanh limiter, output gain | ~1 % |
 | td verb | Fverb with a wandering decay; wet only, for a send | ~2 % |
 
-\* share of scsynth on a Pi 4 shield running aurotate, measured with the
+\* share of scsynth on a Pi 3B+ shield running aurotate, measured with the
 unit alone and in the scene. A bypassed effect is paused and costs nothing.
 
 The "wet" of each tapedeck stage is the fx dry/wet. Where a stage combined
@@ -48,12 +48,20 @@ several processes (wear, input), each keeps a wet of its own.
 The mod copies these into `dust/data/fx/scenes/`. A scene saved over one of
 them under the same name is yours and is not replaced.
 
-- **tapedeck**: inserts `td input` (tascam on) → `td tape` → `td wow`, and
-  `td verb` (room) on send a at 0.15, tapped and returned post insert.
-  About 62 % scsynth CPU with aurotate on a Pi 4 shield, with ~5 xruns a
-  minute there. Lighter scripts have more room.
-- **tapedeck worn**: the same with `td wear` as the fourth insert. Too heavy
-  for that combination (~74 %, ~19 xruns a minute).
+- **tapedeck**: inserts `td input` (tascam on, preamp -6 dB) → `td tape` →
+  `td wow` → `td out` (bass left stereo), and `td verb` (room) on send a at
+  0.15, tapped and returned post insert. About 58 % JACK CPU with aurotate
+  playing on a Pi 3B+ shield (before `td out`, ~1 % more), with no xruns in
+  a three-minute test. Lighter scripts have more room.
+- **tapedeck worn**: `td wear` instead of `td out` as the fourth insert. It
+  runs with aurotate on a Pi 3B+ once the system reverb is off. With no
+  `td out` there is no limiter, so keep the preamp down.
+
+The engine level in the norns mixer comes after the rack: it sets the
+listening level but can't take drive out of the tape. For less saturation
+or clipping, turn down `td input` > preamp (the scenes start it at -6 dB),
+then `td tape` drive. `td out` holds its output at full scale while its
+gain is 0 dB or lower.
 - **tapedeck live**: tapedeck with the audio inputs brought into the rack
   (fx input level 1). Turn the monitor level down so you only hear the
   processed input, as tapedeck itself did.

@@ -202,17 +202,19 @@ check("tapedeck scene listed", select_scene("tapedeck"))
 sent = {}
 trigger("fx_scene_load")
 check("scene inserts in order", core.rack.insert[1] == "tdinput" and core.rack.insert[2] == "tdtape"
-  and core.rack.insert[3] == "tdwow" and core.rack.insert[4] == nil)
+  and core.rack.insert[3] == "tdwow" and core.rack.insert[4] == "tdout")
 check("scene puts tdverb on send a", core.rack.a[1] == "tdverb")
 check("send a tapped and returned post insert",
   params:get("fx_send_a_tap") == 2 and params:get("fx_send_a_dest") == 2
   and math.abs(params:get("fx_send_a_level") - 0.15) < 1e-6)
-check("scene values applied", params:get("fx_tdinput_tascam") == 1 and params:get("fx_tdverb_decay") == 50)
+check("scene values applied", params:get("fx_tdinput_tascam") == 1 and params:get("fx_tdverb_decay") == 50
+  and params:get("fx_tdinput_gain") == -6 and params:get("fx_tdout_mono_freq") == 20)
 check("live scene leaves input alone in the plain one", params:get("fx_input_level") == 0)
 
 check("worn scene listed", select_scene("tapedeck worn"))
 trigger("fx_scene_load")
-check("worn scene adds tdwear as insert 4", core.rack.insert[4] == "tdwear" and core.rack.a[1] == "tdverb")
+check("worn scene adds tdwear as insert 4", core.rack.insert[4] == "tdwear" and core.rack.a[1] == "tdverb"
+  and params:get("fx_tdinput_gain") == -6)
 
 -- a factory preset
 local function preset_index(unit, name)

@@ -3,7 +3,7 @@
 "fx_pos_tdinput": 1
 "fx_tdinput_bypass": 0
 "fx_tdinput_mix": 1
-"fx_tdinput_gain": 0
+"fx_tdinput_gain": -6
 "fx_tdinput_hpf": 30
 "fx_tdinput_hpf_rq": 0.71
 "fx_tdinput_lpf": 16000
@@ -44,6 +44,12 @@
 "fx_tdwow_flutter": 0.03
 "fx_tdwow_flutter_freq": 6
 "fx_tdwow_flutter_var": 2
+"fx_tdout_slot": 4
+"fx_pos_tdout": 4
+"fx_tdout_bypass": 0
+"fx_tdout_mix": 1
+"fx_tdout_mono_freq": 20
+"fx_tdout_gain": 0
 "fx_tdverb_slot": 2
 "fx_pos_tdverb": 1
 "fx_tdverb_bypass": 0
